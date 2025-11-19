@@ -1,0 +1,13 @@
+ - Hardcore Altar! Used to craft exclusive items for hardcore mode only.
+ - New Enemy: Lobber.
+ - New Tile: Brewing Stand - Brew potions!
+ - New Tile: Bed - skip the night!
+ - New Tiles: Air Wizard statue. The harder difficulty you beat the game in, the better tier!
+ - Air Wizard has an attack pattern now.
+ - Joystick control for movement on mobile
+ - Light performance increase via batching.
+ - Armor should now appear when you use it.
+ - Enemy range increased by x7.
+ - Air Wizard health scales with difficulty (Doubles on hardcore).
+ - Patched Kierobrine
+ - Reduced Weight of Eoin Tiles

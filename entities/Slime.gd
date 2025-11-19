@@ -1,0 +1,147 @@
+extends KinematicBody2D
+
+
+# Declare member variables here. Examples:
+# var a = 2
+# var b = "text"
+
+
+# Called when the node enters the scene tree for the first time.
+
+export (int) var Health = 7
+export (int) var Damage = 2
+export (bool) var SunDamage = true # Exporting variables so they can be used in other scripts
+export (int) var MoveSpeed = 34
+export (int) var SpawnedLayer = 0
+export (Vector2) var velocity = Vector2.ZERO
+export (String) var EnemyName = "Slime"
+export (bool) var KB
+var LastGoodPos = Vector2(0,0)
+var isChasing = false
+var attackCooldown = false
+var Dead = false
+var lDir = "front"
+var noScore
+
+func _ready():
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+var player = null
+
+var DamageValues = { # Damage based on the difficulty the player picked.
+	1:1,
+	2:1,
+	3:1,
+	4:2,
+	5:3,
+	6:4,
+}
+
+func AnimH(dir,toggle):
+	lDir = dir
+	if toggle == true:
+		if dir == "left":
+			$Sprite.flip_h = true
+			$AnimPlayer.play("walk_front")
+		if dir == "right":
+			$AnimPlayer.play("walk_front")
+			$Sprite.flip_h = false
+		if dir == "front":
+			$AnimPlayer.play("walk_front")
+		if dir == "back":
+			$AnimPlayer.play("walk_front")
+	else:
+		$AnimPlayer.stop()
+
+
+func HandleDeath(): # Reduce enemy count when player defeats enemy.
+	var Player = get_node("../Player")
+	Dead =true
+	$Death.emitting = true
+	$Sprite.visible = false
+	$CollisionShape2D.disabled = true
+	var TilePos = get_node("../Terrain").world_to_map(global_position)
+	if not noScore:
+		Player.AddScore(5)
+	Player.createItemDrop(46,TilePos,get_node("../Terrain"),true,null,true)
+	yield(get_tree().create_timer(2),"timeout")
+	queue_free()
+	get_node("../").EnemyCount -= 1
+
+var BurnCD = false
+var canMove = false
+var MTime = 0 
+func _physics_process(delta):
+	velocity = Vector2.ZERO
+	if get_node("../").CurrentLayer != SpawnedLayer:
+		queue_free()
+	if Health < 1 and Dead == false:
+		HandleDeath()
+		Dead = true
+	if global_position[0] <= 14 and not Dead: # Remove the enemy if they went out of bounds. Not sure why this happens.
+		Dead = true
+		noScore = true
+		HandleDeath()
+	if position[0] <= 14 and not Dead:
+		Dead = true
+		noScore = true
+		HandleDeath()
+	MTime += 1
+	if MTime == 50:
+		MTime = 0
+		canMove = true
+		yield(get_tree().create_timer(0.5),"timeout")
+		canMove = false
+	if player and player.get("Health") > 0 and Health >= 1 and canMove: # Only chase if the player isn't dead
+		velocity = position.direction_to(player.position) * MoveSpeed
+		var XMag = velocity.x
+		var YMag = velocity.y
+		if XMag < 0:
+			XMag = XMag * -1
+		if YMag < 0:
+			YMag = YMag * -1
+		if YMag > XMag: # Animation calculations based on velocity
+			if velocity.y > 0: 
+				AnimH("front",true)
+			else:
+				AnimH("back",true)
+		else:
+			if velocity.x > 0:
+				AnimH("right",true)
+			else:
+				AnimH("left",true)
+		var distance = position.distance_to(player.position)
+		var atRanges = {
+			"front":11.5,
+			"left":8,
+			"right":8,
+			"back":11.5
+		}
+		if distance < atRanges[lDir]: # Is the enemy close enough? If so attack
+			if player.Health > 0 and attackCooldown == false:
+				attackCooldown = true
+				var realDMG = DamageValues[int(get_node("../").GameDiff)]
+				player.TakeDamage(realDMG,"notPlayer",position)
+				player.move_and_slide(velocity*delta)
+				yield(get_tree().create_timer(0.5),"timeout")
+				attackCooldown = false
+	else:
+		AnimH("none",false)
+	if KB:
+		KB = false
+		velocity *= -15
+	velocity = move_and_slide(velocity)
+
+	
+
+func _on_Area2D_body_entered(body):
+	if body.name == "Player":
+		player = body
+
+func _on_Area2D_body_exited(body):
+	if body.name == "Player":
+		player = null
+		AnimH("none",false)

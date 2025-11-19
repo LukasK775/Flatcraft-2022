@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://resources/fonts/flatcraft.ttf" type="DynamicFontData" id=1]
+
+[sub_resource type="DynamicFont" id=1]
+size = 8
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 1 )
+
+[node name="Node2D" type="Node2D"]
+position = Vector2( -0.707108, 0 )
+z_index = 3
+
+[node name="DMGNumber" type="RichTextLabel" parent="."]
+show_behind_parent = true
+margin_left = -11.8785
+margin_top = -3.12167
+margin_right = 14.1215
+margin_bottom = 6.87833
+rect_clip_content = false
+custom_fonts/normal_font = SubResource( 1 )
+bbcode_enabled = true
+bbcode_text = "26"
+text = "26"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Tween" type="Tween" parent="."]

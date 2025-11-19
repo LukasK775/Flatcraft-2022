@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://resources/sprites/fc_entities.png" type="Texture" id=1]
+[ext_resource path="res://entities/AirMine.gd" type="Script" id=2]
+[ext_resource path="res://resources/sounds/player_dead.wav" type="AudioStream" id=3]
+
+[sub_resource type="AtlasTexture" id=1]
+atlas = ExtResource( 1 )
+region = Rect2( 82, 82, 10, 10 )
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 3.74999, 3.75001 )
+
+[sub_resource type="Curve" id=3]
+max_value = 100.0
+_data = [ Vector2( 0, 1 ), 0.0, 0.0, 0, 0, Vector2( 1, 100 ), 0.0, 0.0, 0, 0 ]
+
+[sub_resource type="Curve" id=4]
+max_value = 2.0
+_data = [ Vector2( 0, 2 ), 0.0, 0.0, 0, 0, Vector2( 0.397059, 2 ), 0.0, 0.0, 0, 0, Vector2( 0.411765, 1.325 ), 0.0, 0.0, 0, 0, Vector2( 0.661765, 1.325 ), 0.0, 0.0, 0, 0, Vector2( 0.676471, 0.615909 ), 0.0, 0.0, 0, 0, Vector2( 0.892157, 0.615909 ), 0.0, 0.0, 0, 0, Vector2( 0.897059, 0 ), 0.0, 0.0, 0, 0, Vector2( 1, 0 ), 0.0, 0.0, 0, 0 ]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="AirMine" type="Sprite" parent="."]
+position = Vector2( 0.223022, 0.316986 )
+rotation = 1.5708
+texture = SubResource( 1 )
+
+[node name="MineArea" type="Area2D" parent="AirMine"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AirMine/MineArea"]
+position = Vector2( -0.0669924, -0.026979 )
+shape = SubResource( 2 )
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="EXPSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 3 )
+pitch_scale = 2.0
+
+[node name="EXP" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 50
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector2( 360, 360 )
+spread = 180.0
+gravity = Vector2( 0, 0 )
+initial_velocity = 50.0
+damping = 6.0
+damping_curve = SubResource( 3 )
+scale_amount = 2.0
+scale_amount_curve = SubResource( 4 )
+color = Color( 0, 0.858824, 1, 1 )
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="."]
+
+[connection signal="body_entered" from="AirMine/MineArea" to="." method="_on_MineArea_body_entered"]

@@ -1,0 +1,180 @@
+[gd_scene load_steps=23 format=2]
+
+[ext_resource path="res://resources/sprites/tc_gui.png" type="Texture" id=1]
+[ext_resource path="res://entities/TouchControls.gd" type="Script" id=2]
+[ext_resource path="res://resources/joystick/virtual_joystick.tscn" type="PackedScene" id=3]
+
+[sub_resource type="AtlasTexture" id=4]
+atlas = ExtResource( 1 )
+region = Rect2( 2, 134, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=5]
+atlas = ExtResource( 1 )
+region = Rect2( 136, 134, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 1 )
+region = Rect2( 46, 134, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=11]
+atlas = ExtResource( 1 )
+region = Rect2( 180, 134, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=8]
+atlas = ExtResource( 1 )
+region = Rect2( 90, 134, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=9]
+atlas = ExtResource( 1 )
+region = Rect2( 224, 134, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=19]
+atlas = ExtResource( 1 )
+region = Rect2( 2, 177, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=20]
+atlas = ExtResource( 1 )
+region = Rect2( 136, 178, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=17]
+atlas = ExtResource( 1 )
+region = Rect2( 46, 177, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=18]
+atlas = ExtResource( 1 )
+region = Rect2( 180, 178, 40, 41 )
+
+[sub_resource type="AtlasTexture" id=21]
+atlas = ExtResource( 1 )
+region = Rect2( 2, 105, 25, 26 )
+
+[sub_resource type="AtlasTexture" id=22]
+atlas = ExtResource( 1 )
+region = Rect2( 136, 105, 25, 26 )
+
+[sub_resource type="RectangleShape2D" id=23]
+
+[sub_resource type="AtlasTexture" id=24]
+atlas = ExtResource( 1 )
+region = Rect2( 30, 105, 25, 26 )
+
+[sub_resource type="AtlasTexture" id=25]
+atlas = ExtResource( 1 )
+region = Rect2( 164, 105, 25, 26 )
+
+[sub_resource type="AtlasTexture" id=26]
+atlas = ExtResource( 1 )
+region = Rect2( 2, 77, 25, 26 )
+
+[sub_resource type="AtlasTexture" id=27]
+atlas = ExtResource( 1 )
+region = Rect2( 136, 77, 25, 26 )
+
+[sub_resource type="AtlasTexture" id=28]
+atlas = ExtResource( 1 )
+region = Rect2( 30, 77, 25, 26 )
+
+[sub_resource type="AtlasTexture" id=29]
+atlas = ExtResource( 1 )
+region = Rect2( 164, 77, 25, 26 )
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="XButton" type="TextureButton" parent="CanvasLayer"]
+margin_left = 736.0
+margin_top = 488.0
+margin_right = 800.0
+margin_bottom = 552.0
+texture_normal = SubResource( 4 )
+texture_pressed = SubResource( 5 )
+expand = true
+
+[node name="ZButton" type="TextureButton" parent="CanvasLayer"]
+margin_left = 808.0
+margin_top = 488.0
+margin_right = 872.0
+margin_bottom = 552.0
+texture_normal = SubResource( 10 )
+texture_pressed = SubResource( 11 )
+expand = true
+
+[node name="CButton" type="TextureButton" parent="CanvasLayer"]
+margin_left = 880.0
+margin_top = 488.0
+margin_right = 944.0
+margin_bottom = 552.0
+rect_pivot_offset = Vector2( 40, 32 )
+texture_normal = SubResource( 8 )
+texture_pressed = SubResource( 9 )
+expand = true
+
+[node name="VButton" type="TextureButton" parent="CanvasLayer"]
+margin_left = 952.0
+margin_top = 488.0
+margin_right = 1016.0
+margin_bottom = 552.0
+rect_pivot_offset = Vector2( 40, 32 )
+texture_normal = SubResource( 19 )
+texture_pressed = SubResource( 20 )
+expand = true
+
+[node name="MenuButton" type="TextureButton" parent="CanvasLayer"]
+margin_left = 904.0
+margin_top = 8.0
+margin_right = 1016.0
+margin_bottom = 120.0
+texture_normal = SubResource( 17 )
+texture_pressed = SubResource( 18 )
+expand = true
+
+[node name="MoveLEFT" type="TouchScreenButton" parent="CanvasLayer"]
+visible = false
+position = Vector2( 8, 496 )
+scale = Vector2( 1.92, 1.84615 )
+normal = SubResource( 21 )
+pressed = SubResource( 22 )
+shape = SubResource( 23 )
+action = "arrow_left"
+
+[node name="MoveRIGHT" type="TouchScreenButton" parent="CanvasLayer"]
+visible = false
+position = Vector2( 120, 496 )
+scale = Vector2( 1.92, 1.84615 )
+normal = SubResource( 24 )
+pressed = SubResource( 25 )
+shape = SubResource( 23 )
+action = "arrow_right"
+
+[node name="MoveUP" type="TouchScreenButton" parent="CanvasLayer"]
+visible = false
+position = Vector2( 64, 464 )
+scale = Vector2( 1.92, 1.84615 )
+normal = SubResource( 26 )
+pressed = SubResource( 27 )
+shape = SubResource( 23 )
+action = "arrow_up"
+
+[node name="MoveDOWN" type="TouchScreenButton" parent="CanvasLayer"]
+visible = false
+position = Vector2( 64, 520 )
+scale = Vector2( 1.92, 1.84615 )
+normal = SubResource( 28 )
+pressed = SubResource( 29 )
+shape = SubResource( 23 )
+action = "arrow_down"
+
+[node name="Virtual joystick" parent="CanvasLayer" instance=ExtResource( 3 )]
+
+[connection signal="button_down" from="CanvasLayer/XButton" to="." method="_on_XButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/XButton" to="." method="_on_XButton_button_up"]
+[connection signal="button_down" from="CanvasLayer/ZButton" to="." method="_on_ZButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/ZButton" to="." method="_on_ZButton_button_up"]
+[connection signal="button_down" from="CanvasLayer/CButton" to="." method="_on_CButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/CButton" to="." method="_on_CButton_button_up"]
+[connection signal="button_down" from="CanvasLayer/VButton" to="." method="_on_VButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/VButton" to="." method="_on_VButton_button_up"]
+[connection signal="button_down" from="CanvasLayer/MenuButton" to="." method="_on_MenuButton_button_down"]
+[connection signal="button_up" from="CanvasLayer/MenuButton" to="." method="_on_MenuButton_button_up"]

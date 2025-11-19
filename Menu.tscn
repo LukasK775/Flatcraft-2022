@@ -1,0 +1,605 @@
+[gd_scene load_steps=33 format=2]
+
+[ext_resource path="res://resources/sprites/gui_bluebutton.png" type="Texture" id=1]
+[ext_resource path="res://resources/sprites/gui_greenbutton.png" type="Texture" id=2]
+[ext_resource path="res://resources/fonts/flatcraft.ttf" type="DynamicFontData" id=3]
+[ext_resource path="res://resources/sprites/flatcraft.ttf" type="DynamicFontData" id=4]
+[ext_resource path="res://resources/sprites/tc_gui.png" type="Texture" id=5]
+[ext_resource path="res://Menu.gd" type="Script" id=6]
+[ext_resource path="res://Terrain.tscn" type="PackedScene" id=7]
+[ext_resource path="res://Scenery.tscn" type="PackedScene" id=8]
+[ext_resource path="res://Background.tscn" type="PackedScene" id=9]
+[ext_resource path="res://resources/gui_theme.tres" type="Theme" id=10]
+[ext_resource path="res://DeleteButton.gd" type="Script" id=11]
+[ext_resource path="res://OptionButton.gd" type="Script" id=12]
+[ext_resource path="res://GamemodeOptions.gd" type="Script" id=13]
+[ext_resource path="res://CWorld.gd" type="Script" id=14]
+[ext_resource path="res://LoadButton.gd" type="Script" id=15]
+[ext_resource path="res://NameAttrib.gd" type="Script" id=16]
+[ext_resource path="res://resources/sprites/fc_entities.png" type="Texture" id=17]
+[ext_resource path="res://SplashText.vs" type="Script" id=18]
+[ext_resource path="res://Watermark.gdns" type="Script" id=19]
+
+[sub_resource type="DynamicFont" id=1]
+font_data = ExtResource( 3 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 30
+outline_size = 3
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=11]
+size = 28
+outline_size = 3
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 4 )
+
+[sub_resource type="DynamicFont" id=4]
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 4 )
+
+[sub_resource type="StyleBoxFlat" id=3]
+bg_color = Color( 0.180392, 0.482353, 0.772549, 1 )
+border_width_top = 20
+border_color = Color( 0.282353, 0.392157, 0.639216, 1 )
+expand_margin_top = 20.0
+
+[sub_resource type="StyleBoxFlat" id=5]
+bg_color = Color( 0.796078, 0.0980392, 0.0980392, 1 )
+
+[sub_resource type="DynamicFontData" id=6]
+font_path = "res://resources/sprites/flatcraft.ttf"
+
+[sub_resource type="DynamicFont" id=7]
+size = 34
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+font_data = SubResource( 6 )
+
+[sub_resource type="DynamicFont" id=8]
+size = 23
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+font_data = SubResource( 6 )
+
+[sub_resource type="StyleBoxFlat" id=9]
+bg_color = Color( 0.0745098, 0.305882, 0.580392, 1 )
+
+[sub_resource type="ButtonGroup" id=10]
+
+[sub_resource type="DynamicFont" id=12]
+outline_size = 1
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 4 )
+
+[sub_resource type="AtlasTexture" id=13]
+atlas = ExtResource( 17 )
+region = Rect2( 142, 81, 12, 14 )
+
+[node name="Node2D" type="Node2D"]
+position = Vector2( -2, -2 )
+script = ExtResource( 6 )
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2( 566, 358.822 )
+z_index = 2
+current = true
+smoothing_enabled = true
+
+[node name="Sprite" type="Sprite" parent="Camera2D"]
+position = Vector2( 14.0156, -250.697 )
+scale = Vector2( 4.65369, 4.58823 )
+texture = ExtResource( 5 )
+region_enabled = true
+region_rect = Rect2( 104.687, 0.738873, 102.439, 15.8886 )
+
+[node name="NewWorldText" type="RichTextLabel" parent="Camera2D"]
+margin_left = -108.0
+margin_top = -77.0
+margin_right = 100.0
+margin_bottom = -41.0
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 2 )
+tab_size = 10
+text = "NEW WORLD
+"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="LoadWorldText" type="RichTextLabel" parent="Camera2D"]
+margin_left = -108.0
+margin_top = -167.0
+margin_right = 116.0
+margin_bottom = -130.0
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 2 )
+tab_size = 10
+text = "LOAD WORLD"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Watermark" type="RichTextLabel" parent="Camera2D"]
+margin_left = -149.036
+margin_top = -222.832
+margin_right = 298.964
+margin_bottom = -192.832
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 2 )
+tab_size = 10
+text = "(DEMO VERSION)"
+scroll_active = false
+script = ExtResource( 19 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SplashText" type="RichTextLabel" parent="Camera2D"]
+modulate = Color( 1, 0.886275, 0, 1 )
+margin_left = -513.0
+margin_top = 89.178
+margin_right = 514.0
+margin_bottom = 149.178
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 2 )
+bbcode_enabled = true
+bbcode_text = "[center]COOL LOOKING TEXT[/center]"
+tab_size = 10
+text = "COOL LOOKING TEXT"
+scroll_active = false
+script = ExtResource( 18 )
+
+[node name="VLabel" type="RichTextLabel" parent="Camera2D"]
+margin_left = 188.0
+margin_top = 251.178
+margin_right = 510.0
+margin_bottom = 289.178
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 2 )
+bbcode_enabled = true
+bbcode_text = "[center]Version 1.01[/center]"
+tab_size = 10
+text = "Version 1.01"
+scroll_active = false
+
+[node name="Version" type="RichTextLabel" parent="Camera2D"]
+visible = false
+modulate = Color( 1, 0.886275, 0, 1 )
+margin_left = -511.944
+margin_top = 9.88229
+margin_right = 515.056
+margin_bottom = 69.8823
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 2 )
+bbcode_enabled = true
+bbcode_text = "1.0.0"
+tab_size = 10
+text = "1.0.0"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureButton" type="TextureButton" parent="Camera2D"]
+show_behind_parent = true
+light_mask = 0
+margin_left = -124.0
+margin_top = -92.822
+margin_right = 113.0
+margin_bottom = -18.822
+grow_horizontal = 0
+rect_pivot_offset = Vector2( 63.9974, 0 )
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="Changelogs" type="TextureButton" parent="Camera2D"]
+process_priority = 1
+show_behind_parent = true
+light_mask = 0
+margin_left = -124.0
+margin_top = -4.822
+margin_right = 113.0
+margin_bottom = 69.178
+grow_horizontal = 0
+rect_pivot_offset = Vector2( 63.9974, 0 )
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="CLText" type="RichTextLabel" parent="Camera2D/Changelogs"]
+light_mask = 4
+margin_left = 16.0
+margin_top = 16.0
+margin_right = 240.0
+margin_bottom = 48.0
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+mouse_filter = 2
+input_pass_on_modal_close_click = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 11 )
+tab_size = 10
+text = "CHANGE LOGS"
+scroll_active = false
+
+[node name="LoadButton" type="TextureButton" parent="Camera2D"]
+show_behind_parent = true
+light_mask = 0
+margin_left = -124.0
+margin_top = -180.822
+margin_right = 114.0
+margin_bottom = -106.822
+grow_horizontal = 0
+rect_pivot_offset = Vector2( 63.9974, 0 )
+texture_normal = ExtResource( 2 )
+texture_pressed = ExtResource( 1 )
+expand = true
+
+[node name="LoadWorldFrame" type="CanvasLayer" parent="Camera2D"]
+
+[node name="LoadWorld" type="WindowDialog" parent="Camera2D/LoadWorldFrame"]
+margin_left = 66.0
+margin_top = 98.0
+margin_right = 941.0
+margin_bottom = 477.0
+theme = ExtResource( 10 )
+custom_colors/title_color = Color( 1, 1, 1, 1 )
+custom_fonts/title_font = SubResource( 4 )
+custom_styles/panel = SubResource( 3 )
+window_title = "WORLDS:"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Camera2D/LoadWorldFrame/LoadWorld"]
+margin_left = 7.0
+margin_top = 5.0
+margin_right = 867.0
+margin_bottom = 372.0
+theme = ExtResource( 10 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer"]
+margin_right = 850.0
+margin_bottom = 370.0
+rect_min_size = Vector2( 850, 370 )
+
+[node name="WorldNameLabel" type="RichTextLabel" parent="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer/VBoxContainer"]
+visible = false
+margin_right = 850.0
+margin_bottom = 20.0
+rect_min_size = Vector2( 0, 20 )
+text = "WORLD | GAMEMODE | DIFFICULTY"
+script = ExtResource( 16 )
+
+[node name="LoadButton" type="Button" parent="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer/VBoxContainer/WorldNameLabel"]
+margin_left = 769.0
+margin_top = 1.0
+margin_right = 835.0
+margin_bottom = 21.0
+theme = ExtResource( 10 )
+text = "LOAD"
+script = ExtResource( 15 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DeleteButton" type="Button" parent="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer/VBoxContainer/WorldNameLabel"]
+margin_left = 688.771
+margin_top = 0.0561218
+margin_right = 760.771
+margin_bottom = 20.0561
+theme = ExtResource( 10 )
+custom_styles/normal = SubResource( 5 )
+text = "DELETE"
+script = ExtResource( 11 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Title" type="RichTextLabel" parent="Camera2D/LoadWorldFrame/LoadWorld"]
+margin_left = -67.0
+margin_top = -97.0
+margin_right = 955.0
+margin_bottom = -57.0
+custom_fonts/normal_font = SubResource( 7 )
+bbcode_enabled = true
+bbcode_text = "[center]LOAD WORLD:[/center]"
+tab_size = 5
+text = "LOAD WORLD:"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DeleteDialog" type="ConfirmationDialog" parent="Camera2D/LoadWorldFrame"]
+margin_left = 326.459
+margin_top = 209.551
+margin_right = 707.459
+margin_bottom = 333.551
+theme = ExtResource( 10 )
+window_title = "DELETE WORLD?"
+dialog_text = "DO YOU REALLY WANT TO DELETE THE WORLD
+ \"WORLDNAME\"?"
+dialog_autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="NewWorldFrame" type="CanvasLayer" parent="Camera2D"]
+
+[node name="NewWorld" type="WindowDialog" parent="Camera2D/NewWorldFrame"]
+margin_left = 292.0
+margin_top = 112.0
+margin_right = 743.0
+margin_bottom = 454.0
+theme = ExtResource( 10 )
+custom_colors/title_color = Color( 1, 1, 1, 1 )
+custom_fonts/title_font = SubResource( 4 )
+custom_styles/panel = SubResource( 3 )
+window_title = "NEW WORLD"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Title" type="RichTextLabel" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = -287.0
+margin_top = -111.0
+margin_right = 735.0
+margin_bottom = -71.0
+custom_fonts/normal_font = SubResource( 7 )
+bbcode_enabled = true
+bbcode_text = "[center]NEW WORLD:[/center]"
+tab_size = 5
+text = "NEW WORLD:"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="WorldNameLBL" type="RichTextLabel" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = 14.449
+margin_top = 21.9439
+margin_right = 216.449
+margin_bottom = 51.9439
+custom_fonts/normal_font = SubResource( 8 )
+bbcode_enabled = true
+bbcode_text = "[center]WORLD NAME:[/center]"
+tab_size = 5
+text = "WORLD NAME:"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DiffLBL" type="RichTextLabel" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = 13.5051
+margin_top = 79.5204
+margin_right = 215.505
+margin_bottom = 109.52
+custom_fonts/normal_font = SubResource( 8 )
+bbcode_enabled = true
+bbcode_text = "[center]DIFFICULTY:[/center]"
+tab_size = 5
+text = "DIFFICULTY:"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="GMLBL" type="RichTextLabel" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = 13.5051
+margin_top = 134.265
+margin_right = 215.505
+margin_bottom = 164.265
+custom_fonts/normal_font = SubResource( 8 )
+bbcode_enabled = true
+bbcode_text = "[center]GAMEMODE:[/center]"
+tab_size = 5
+text = "GAMEMODE:"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="WorldSeed" type="RichTextLabel" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = 11.6173
+margin_top = 177.683
+margin_right = 213.617
+margin_bottom = 207.683
+custom_fonts/normal_font = SubResource( 8 )
+bbcode_enabled = true
+bbcode_text = "[center]WORLD SEED:[/center]"
+tab_size = 5
+text = "WORLD SEED:"
+scroll_active = false
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="WorldTXT" type="LineEdit" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = 205.0
+margin_top = 23.0
+margin_right = 416.0
+margin_bottom = 55.0
+theme = ExtResource( 10 )
+custom_styles/normal = SubResource( 9 )
+max_length = 20
+placeholder_text = "WORLD NAME"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SeedTXT" type="LineEdit" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = 196.505
+margin_top = 177.795
+margin_right = 407.505
+margin_bottom = 209.795
+theme = ExtResource( 10 )
+custom_styles/normal = SubResource( 9 )
+placeholder_text = "Random"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="DiffOptions" type="OptionButton" parent="Camera2D/NewWorldFrame/NewWorld"]
+anchor_right = 0.056
+anchor_bottom = 0.115
+margin_left = 208.27
+margin_top = 82.9337
+margin_right = 363.27
+margin_bottom = 70.3487
+group = SubResource( 10 )
+text = "Difficulty"
+script = ExtResource( 12 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="GamemodeOptions" type="OptionButton" parent="Camera2D/NewWorldFrame/NewWorld"]
+process_priority = 2
+anchor_right = 0.056
+anchor_bottom = 0.115
+margin_left = 206.383
+margin_top = 135.791
+margin_right = 361.383
+margin_bottom = 123.206
+group = SubResource( 10 )
+text = "Gamemode"
+script = ExtResource( 13 )
+
+[node name="CWorld" type="Button" parent="Camera2D/NewWorldFrame/NewWorld"]
+margin_left = 78.0
+margin_top = 278.0
+margin_right = 363.0
+margin_bottom = 335.0
+theme = ExtResource( 10 )
+text = "Create New World."
+script = ExtResource( 14 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="CLPanel" type="Panel" parent="Camera2D"]
+visible = false
+margin_left = -204.0
+margin_top = -220.822
+margin_right = 196.0
+margin_bottom = 131.178
+theme = ExtResource( 10 )
+
+[node name="Title" type="RichTextLabel" parent="Camera2D/CLPanel"]
+anchor_left = 0.2
+anchor_right = 0.2
+margin_left = -72.0
+margin_right = 312.0
+margin_bottom = 37.0
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 2 )
+bbcode_enabled = true
+bbcode_text = "[center]CHANGE LOGS[/center]"
+tab_size = 10
+text = "CHANGE LOGS"
+scroll_active = false
+
+[node name="CLData" type="RichTextLabel" parent="Camera2D/CLPanel"]
+anchor_left = 0.2
+anchor_right = 0.2
+margin_left = -56.0
+margin_top = 40.0
+margin_right = 304.0
+margin_bottom = 336.0
+rect_pivot_offset = Vector2( -315.948, -63.0107 )
+rect_clip_content = false
+custom_fonts/mono_font = SubResource( 1 )
+custom_fonts/normal_font = SubResource( 12 )
+bbcode_enabled = true
+bbcode_text = " - Hardcore Altar! Used to craft exclusive items for hardcore mode only.
+ - New Enemy: Lobber.
+ - New Tile: Brewing Stand - Brew potions!
+ - New Tile: Bed - skip the night!
+ - New Tiles: Air Wizard statue. The harder difficulty you beat the game in, the better tier!
+ - Air Wizard has an attack pattern now.
+ - Joystick control for movement on mobile
+ - Light performance increase via batching.
+ - Armor should now appear when you use it.
+ - Enemy range increased by x7.
+ - Air Wizard health scales with difficulty (Doubles on hardcore).
+ - Patched Kierobrine
+ - Reduced Weight of Eoin Tiles"
+tab_size = 10
+text = " - Hardcore Altar! Used to craft exclusive items for hardcore mode only.
+ - New Enemy: Lobber.
+ - New Tile: Brewing Stand - Brew potions!
+ - New Tile: Bed - skip the night!
+ - New Tiles: Air Wizard statue. The harder difficulty you beat the game in, the better tier!
+ - Air Wizard has an attack pattern now.
+ - Joystick control for movement on mobile
+ - Light performance increase via batching.
+ - Armor should now appear when you use it.
+ - Enemy range increased by x7.
+ - Air Wizard health scales with difficulty (Doubles on hardcore).
+ - Patched Kierobrine
+ - Reduced Weight of Eoin Tiles"
+
+[node name="BackButton" type="Button" parent="Camera2D/CLPanel"]
+margin_left = 320.0
+margin_top = 360.0
+margin_right = 400.0
+margin_bottom = 382.0
+text = "BACK"
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D/CLPanel"]
+margin_left = 344.0
+margin_right = 384.0
+margin_bottom = 40.0
+texture = SubResource( 13 )
+expand = true
+
+[node name="Terrain" parent="." instance=ExtResource( 7 )]
+scale = Vector2( 3, 3 )
+script = null
+
+[node name="Scenery" parent="." instance=ExtResource( 8 )]
+scale = Vector2( 3, 3 )
+collision_layer = 2
+collision_mask = 2
+
+[node name="Background" parent="." instance=ExtResource( 9 )]
+scale = Vector2( 3, 3 )
+tile_data = PoolIntArray(  )
+
+[node name="Tweener" type="Tween" parent="."]
+
+[connection signal="pressed" from="Camera2D/TextureButton" to="." method="_on_TextureButton_pressed"]
+[connection signal="pressed" from="Camera2D/Changelogs" to="." method="_on_Changelogs_pressed"]
+[connection signal="pressed" from="Camera2D/LoadButton" to="." method="_on_LoadButton_pressed"]
+[connection signal="popup_hide" from="Camera2D/LoadWorldFrame/LoadWorld" to="." method="_on_LoadWorld_popup_hide"]
+[connection signal="pressed" from="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer/VBoxContainer/WorldNameLabel/LoadButton" to="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer/VBoxContainer/WorldNameLabel/LoadButton" method="_on_LoadButton_pressed"]
+[connection signal="pressed" from="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer/VBoxContainer/WorldNameLabel/DeleteButton" to="Camera2D/LoadWorldFrame/LoadWorld/ScrollContainer/VBoxContainer/WorldNameLabel/DeleteButton" method="_on_DeleteButton_pressed"]
+[connection signal="confirmed" from="Camera2D/LoadWorldFrame/DeleteDialog" to="." method="_on_DeleteDialog_confirmed"]
+[connection signal="popup_hide" from="Camera2D/NewWorldFrame/NewWorld" to="." method="_on_NewWorld_popup_hide"]
+[connection signal="pressed" from="Camera2D/NewWorldFrame/NewWorld/CWorld" to="Camera2D/NewWorldFrame/NewWorld/CWorld" method="_on_CWorld_pressed"]
+[connection signal="pressed" from="Camera2D/CLPanel/BackButton" to="." method="_on_BackButton_pressed"]
